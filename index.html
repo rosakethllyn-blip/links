@@ -228,11 +228,14 @@
     }
 
     /* ─── PEC: pink pulsante ─── */
-    .btn-pec-wrap { position: relative; }
+    .btn-pec-wrap {
+      position: relative;
+      padding-top: 18px; /* espaço reservado para o badge "Urgente" */
+    }
 
     .urgent-tag {
       position: absolute;
-      top: -11px; right: 16px;
+      top: 2px; right: 16px;
       background: var(--gold);
       color: #333;
       font-family: 'Poppins', sans-serif;
