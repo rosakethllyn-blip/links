@@ -8,86 +8,148 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
 
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     a { text-decoration: none; }
 
     :root {
-      --teal:      #1BBFC5;
-      --teal-dark: #139CA1;
-      --teal-glow: rgba(27,191,197,.28);
-      --pink:      #E87A8F;
-      --pink-dark: #C85070;
-      --pink-glow: rgba(232,122,143,.32);
-      --navy:      #1D4070;
-      --gold:      #FFD93D;
-      --white:     #ffffff;
-      --surface:   #F7FAFB;
-      --text:      #1E2D3A;
-      --muted:     #7A8E9A;
-      --border:    rgba(0,0,0,.07);
+      --teal:       #1BBFC5;
+      --teal-d:     #139CA1;
+      --teal-glow:  rgba(27,191,197,.45);
+      --pink:       #E87A8F;
+      --pink-d:     #C85070;
+      --pink-glow:  rgba(232,122,143,.45);
+      --bg:         #07090D;
+      --glass:      rgba(255,255,255,.055);
+      --glass-b:    rgba(255,255,255,.10);
+      --glass-b2:   rgba(255,255,255,.06);
+      --text:       #E8EDF5;
+      --muted:      rgba(200,212,225,.52);
+      --gold:       #FFD93D;
+      --white:      #ffffff;
     }
 
+    /* ─── Base ─── */
     html, body {
       min-height: 100vh;
       font-family: 'Poppins', sans-serif;
-      background-color: var(--surface);
-      background-image:
-        radial-gradient(ellipse 70% 45% at 10%  0%,  rgba(27,191,197,.11) 0%, transparent 65%),
-        radial-gradient(ellipse 55% 40% at 90% 100%, rgba(232,122,143,.09) 0%, transparent 65%);
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
     }
 
+    /* ─── Animated blobs ─── */
+    .blob {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(90px);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .blob-teal {
+      width: 480px; height: 480px;
+      top: -160px; left: -160px;
+      background: rgba(27,191,197,.14);
+      animation: blob 10s ease-in-out infinite alternate;
+    }
+    .blob-pink {
+      width: 380px; height: 380px;
+      bottom: -100px; right: -100px;
+      background: rgba(232,122,143,.12);
+      animation: blob 13s ease-in-out infinite alternate-reverse;
+    }
+    @keyframes blob {
+      0%   { transform: translate(0,0)     scale(1);    }
+      50%  { transform: translate(30px,20px) scale(1.08); }
+      100% { transform: translate(-10px,40px) scale(0.95);}
+    }
+
+    /* ─── Grain overlay ─── */
+    .grain {
+      position: fixed; inset: 0;
+      z-index: 0; pointer-events: none;
+      opacity: .025;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 180px 180px;
+    }
+
+    /* ─── Page wrapper ─── */
     .page {
-      max-width: 430px;
+      position: relative;
+      z-index: 1;
+      max-width: 440px;
       margin: 0 auto;
-      padding: 28px 22px 52px;
+      padding: 40px 22px 64px;
     }
 
-    /* ══ LOGO — Rosa Kethllyn (imagem real) ══ */
-    .rk-logo {
+    /* ══════════════════════════════
+       LOGO
+    ══════════════════════════════ */
+    .logo-wrap {
       text-align: center;
-      padding-bottom: 4px;
+      margin-bottom: 32px;
     }
-
+    .logo-pill {
+      display: inline-block;
+      background: rgba(255,255,255,.06);
+      border: 1px solid var(--glass-b2);
+      border-radius: 20px;
+      padding: 10px 20px;
+      backdrop-filter: blur(12px);
+    }
     .rk-logo-img {
-      max-width: 290px;
-      width: 100%;
       display: block;
-      margin: 0 auto;
-      /* blende o fundo claro da imagem com o fundo da página */
-      mix-blend-mode: multiply;
-    }
-
-    /* ══ PERFIL / AVATAR ══ */
-    .profile {
-      text-align: center;
-      padding: 18px 0 18px;
-    }
-
-    .avatar-ring {
-      width: 112px;
-      height: 112px;
-      border-radius: 50%;
-      padding: 3px;
-      background: linear-gradient(135deg, var(--teal), var(--pink));
-      margin: 0 auto 14px;
-      box-shadow: 0 6px 24px var(--teal-glow);
-    }
-
-    .avatar-inner {
+      max-width: 200px;
       width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      border: 3px solid var(--white);
-      overflow: hidden;
-      background: linear-gradient(135deg, var(--teal), var(--pink-dark));
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      margin: 0 auto;
     }
 
+    /* ══════════════════════════════
+       HERO / PERFIL
+    ══════════════════════════════ */
+    .hero {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    /* Avatar com anel giratório */
+    .avatar-shell {
+      position: relative;
+      width: 126px;
+      height: 126px;
+      margin: 0 auto 20px;
+    }
+    .avatar-ring-spin {
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      background: conic-gradient(
+        var(--teal) 0deg,
+        var(--pink) 120deg,
+        var(--teal) 240deg,
+        var(--pink) 360deg
+      );
+      animation: spin 5s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .avatar-bg {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      /* anel branco que separa a foto do gradiente */
+      background: var(--bg);
+      margin: 3px;
+    }
+    .avatar-inner {
+      position: absolute;
+      inset: 7px;
+      border-radius: 50%;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--teal), var(--pink-d));
+    }
     .avatar-inner img {
       width: 100%;
       height: 100%;
@@ -95,71 +157,159 @@
       object-position: top center;
     }
 
-    .profile-handle {
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--muted);
-      margin-bottom: 12px;
+    /* Nome em gradiente */
+    .hero-name {
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: -0.8px;
+      line-height: 1.1;
+      background: linear-gradient(100deg, var(--teal) 0%, #fff 50%, var(--pink) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 5px;
     }
 
-    .profile-bio {
+    .hero-handle {
       font-size: 13px;
-      line-height: 1.7;
       color: var(--muted);
-      max-width: 310px;
-      margin: 0 auto;
+      font-weight: 400;
+      margin-bottom: 14px;
+      letter-spacing: .3px;
     }
 
-    .profile-bio strong { color: var(--text); font-weight: 600; }
-
-    /* ══ DIVIDER ══ */
-    .divider {
+    /* Badges */
+    .badge-row {
       display: flex;
       align-items: center;
-      gap: 12px;
-      margin: 4px 0 24px;
+      justify-content: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 11px;
+      border-radius: 30px;
+      font-size: 10.5px;
+      font-weight: 600;
+      backdrop-filter: blur(8px);
+    }
+    .badge-teal {
+      background: rgba(27,191,197,.12);
+      border: 1px solid rgba(27,191,197,.28);
+      color: var(--teal);
+    }
+    .badge-pink {
+      background: rgba(232,122,143,.10);
+      border: 1px solid rgba(232,122,143,.25);
+      color: var(--pink);
+    }
+    .badge-white {
+      background: rgba(255,255,255,.07);
+      border: 1px solid var(--glass-b2);
+      color: var(--muted);
     }
 
-    .divider-line {
-      flex: 1;
-      height: 1px;
-      background: linear-gradient(to right, transparent, rgba(27,191,197,.32), transparent);
+    .hero-bio {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.75;
+      max-width: 295px;
+      margin: 0 auto;
+    }
+    .hero-bio strong { color: var(--text); font-weight: 600; }
+
+    /* ══════════════════════════════
+       STATS
+    ══════════════════════════════ */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 36px;
+    }
+    .stat {
+      background: var(--glass);
+      border: 1px solid var(--glass-b);
+      border-radius: 18px;
+      padding: 16px 8px;
+      text-align: center;
+      backdrop-filter: blur(14px);
+    }
+    .stat-n {
+      display: block;
+      font-size: 21px;
+      font-weight: 800;
+      line-height: 1;
+      background: linear-gradient(135deg, var(--teal), var(--pink));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .stat-l {
+      display: block;
+      font-size: 9px;
+      font-weight: 500;
+      color: var(--muted);
+      margin-top: 6px;
+      line-height: 1.4;
+      letter-spacing: .2px;
     }
 
-    .divider-heart { color: var(--pink); font-size: 13px; }
+    /* ══════════════════════════════
+       SECTION LABEL
+    ══════════════════════════════ */
+    .section-lbl {
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 13px;
+      padding-left: 2px;
+      opacity: .7;
+    }
 
-    /* ══ BOTÕES ══ */
+    /* ══════════════════════════════
+       BOTÕES
+    ══════════════════════════════ */
     .btn-list {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
+      margin-bottom: 12px;
     }
 
     .btn {
       display: flex;
       align-items: center;
       gap: 14px;
-      padding: 16px 20px;
-      border-radius: 18px;
+      padding: 15px 18px;
+      border-radius: 20px;
       font-family: 'Poppins', sans-serif;
       cursor: pointer;
-      transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
       position: relative;
+      overflow: hidden;
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
     }
-
-    .btn:hover  { transform: translateY(-3px); filter: brightness(1.04); }
+    .btn:hover  { transform: translateY(-3px); }
     .btn:active { transform: translateY(-1px); }
 
     .btn-ico {
-      width: 46px;
-      height: 46px;
-      min-width: 46px;
-      border-radius: 13px;
+      width: 48px;
+      height: 48px;
+      min-width: 48px;
+      border-radius: 14px;
       display: flex;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
     }
-
     .btn-ico svg { width: 22px; height: 22px; fill: currentColor; }
 
     .btn-body { flex: 1; min-width: 0; }
@@ -168,209 +318,235 @@
       display: block;
       font-size: 10px;
       font-weight: 400;
-      line-height: 1;
-      margin-bottom: 3px;
-      opacity: .76;
+      color: var(--muted);
+      margin-bottom: 2px;
     }
-
     .btn-label {
       display: block;
       font-size: 15.5px;
       font-weight: 700;
       line-height: 1.2;
     }
-
-    .btn-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      border-radius: 20px;
-      padding: 2px 10px;
+    .btn-sub {
+      display: block;
       font-size: 10px;
-      font-weight: 600;
-      margin-top: 5px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+    .btn-arr {
+      font-size: 16px;
+      flex-shrink: 0;
+      opacity: .4;
     }
 
-    .btn-arrow { font-size: 17px; opacity: .55; flex-shrink: 0; }
-
-    /* ─── EnFácil: fundo branco para a logo aparecer corretamente ─── */
+    /* — EnFácil: branco (produto principal destaca no dark) — */
     .btn-enfacil {
       background: var(--white);
-      color: var(--navy);
-      box-shadow: 0 8px 26px rgba(29,64,112,.16);
-      border: 2px solid rgba(29,64,112,.10);
+      border: 1.5px solid rgba(255,255,255,.9);
+      color: #0d1a26;
+      box-shadow: 0 8px 30px rgba(0,0,0,.35);
     }
-
-    .btn-enfacil:hover { box-shadow: 0 12px 32px rgba(29,64,112,.28); border-color: rgba(29,64,112,.2); }
-
+    .btn-enfacil:hover {
+      box-shadow: 0 14px 40px rgba(27,191,197,.30);
+      border-color: var(--teal);
+    }
     .btn-enfacil .btn-ico {
-      background: var(--navy);
+      background: linear-gradient(135deg, var(--teal), var(--teal-d));
       color: var(--white);
     }
+    .btn-enfacil .btn-hint  { color: #8a9aaa; }
+    .btn-enfacil .btn-sub   { color: #8a9aaa; }
+    .btn-enfacil .btn-arr   { color: var(--teal); opacity: .7; }
 
-    .btn-enfacil .btn-hint  { color: var(--muted); }
-    .btn-enfacil .btn-arrow { color: var(--navy); opacity: .6; }
-
-    .btn-enfacil .btn-badge {
-      background: rgba(29,64,112,.08);
-      color: var(--navy);
-      font-weight: 600;
-    }
-
-    /* Logo EnFácil dentro do botão */
     .enfacil-logo-img {
       display: block;
       max-width: 130px;
-      height: 38px;
+      height: 36px;
       object-fit: contain;
       object-position: left center;
-      margin: 3px 0 1px;
+      margin: 2px 0 1px;
     }
 
-    /* ─── PEC: pink pulsante ─── */
+    /* — PEC: pink glass pulsante — */
     .btn-pec-wrap {
       position: relative;
-      padding-top: 18px; /* espaço reservado para o badge "Urgente" */
+      padding-top: 20px;
     }
-
     .urgent-tag {
       position: absolute;
-      top: 2px; right: 16px;
+      top: 3px; right: 14px;
       background: var(--gold);
-      color: #333;
+      color: #1a1200;
       font-family: 'Poppins', sans-serif;
       font-size: 9px;
-      font-weight: 700;
-      letter-spacing: 1px;
+      font-weight: 800;
+      letter-spacing: 1.2px;
       text-transform: uppercase;
       padding: 3px 11px;
-      border-radius: 20px;
-      box-shadow: 0 2px 8px rgba(0,0,0,.12);
+      border-radius: 30px;
+      box-shadow: 0 3px 14px rgba(255,217,61,.5);
     }
-
     .btn-pec {
-      background: linear-gradient(135deg, #E87A8F 0%, #C0496A 100%);
-      color: var(--white);
-      box-shadow: 0 8px 26px var(--pink-glow);
-      animation: pec-pulse 2.5s ease-in-out infinite;
-    }
-
-    @keyframes pec-pulse {
-      0%, 100% { box-shadow: 0 8px 26px rgba(232,122,143,.32); }
-      50%       { box-shadow: 0 8px 40px rgba(232,122,143,.62); }
-    }
-
-    .btn-pec:hover { animation: none; box-shadow: 0 12px 36px rgba(232,122,143,.56); }
-
-    .btn-pec .btn-ico { background: rgba(255,255,255,.22); }
-    .btn-pec .btn-badge { background: rgba(255,255,255,.22); color: var(--white); }
-
-    /* ─── YouTube: card branco ─── */
-    .btn-yt {
-      background: var(--white);
+      background: linear-gradient(135deg,
+        rgba(232,122,143,.18) 0%,
+        rgba(200,73,106,.12) 100%
+      );
+      border: 1px solid rgba(232,122,143,.30);
       color: var(--text);
-      box-shadow: 0 4px 18px rgba(0,0,0,.08);
-      border: 1.5px solid var(--border);
+      animation: pec-pulse 2.6s ease-in-out infinite;
     }
+    @keyframes pec-pulse {
+      0%, 100% { box-shadow: 0 4px 20px rgba(232,122,143,.14); }
+      50%       { box-shadow: 0 6px 36px rgba(232,122,143,.44); }
+    }
+    .btn-pec:hover {
+      animation: none;
+      box-shadow: 0 10px 40px rgba(232,122,143,.52);
+      border-color: rgba(232,122,143,.55);
+    }
+    .btn-pec .btn-ico   { background: linear-gradient(135deg, var(--pink), var(--pink-d)); color: var(--white); }
+    .btn-pec .btn-label { color: var(--pink); }
+    .btn-pec .btn-arr   { color: var(--pink); opacity: .55; }
 
-    .btn-yt .btn-ico { background: #FF0000; color: var(--white); }
-    .btn-yt .btn-hint  { color: var(--muted); }
-    .btn-yt .btn-arrow { color: var(--muted); }
-    .btn-yt:hover { box-shadow: 0 8px 24px rgba(255,0,0,.14); border-color: rgba(255,0,0,.14); }
+    /* — YouTube: red glass — */
+    .btn-yt {
+      background: rgba(255,0,0,.07);
+      border: 1px solid rgba(255,0,0,.17);
+      color: var(--text);
+    }
+    .btn-yt:hover {
+      box-shadow: 0 10px 36px rgba(255,0,0,.22);
+      border-color: rgba(255,0,0,.35);
+    }
+    .btn-yt .btn-ico   { background: #FF0000; color: var(--white); }
+    .btn-yt .btn-label { color: #ff5555; }
+    .btn-yt .btn-arr   { color: #ff5555; opacity: .5; }
 
-    /* ══ INSTAGRAM ══ */
-    .social-row { display: flex; justify-content: center; margin-top: 26px; }
+    /* ══════════════════════════════
+       INSTAGRAM
+    ══════════════════════════════ */
+    .social-section { margin-top: 26px; margin-bottom: 36px; }
 
     .insta-btn {
-      display: inline-flex;
+      display: flex;
       align-items: center;
-      gap: 9px;
-      padding: 10px 22px;
-      border-radius: 40px;
-      border: 1.5px solid var(--border);
-      background: var(--white);
+      gap: 13px;
+      padding: 14px 18px;
+      border-radius: 18px;
+      border: 1px solid rgba(188,24,136,.22);
+      background: rgba(188,24,136,.07);
+      backdrop-filter: blur(12px);
       color: var(--muted);
       font-family: 'Poppins', sans-serif;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 500;
       transition: all .2s;
-      box-shadow: 0 2px 10px rgba(0,0,0,.05);
+      cursor: pointer;
     }
-
     .insta-btn:hover {
-      border-color: var(--pink);
-      color: var(--pink-dark);
+      border-color: rgba(188,24,136,.45);
+      color: #e87bac;
       transform: translateY(-2px);
-      box-shadow: 0 6px 18px var(--pink-glow);
+      box-shadow: 0 8px 28px rgba(188,24,136,.22);
     }
-
     .insta-ico {
-      width: 22px; height: 22px;
-      border-radius: 6px;
+      width: 40px; height: 40px;
+      border-radius: 12px;
       background: linear-gradient(135deg,#f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%);
       display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
+    .insta-ico svg { width: 20px; height: 20px; fill: #fff; }
+    .insta-body { flex: 1; }
+    .insta-label { display: block; font-size: 14px; font-weight: 700; color: var(--text); }
+    .insta-sub   { display: block; font-size: 10px; color: var(--muted); margin-top: 1px; }
+    .insta-arr   { font-size: 16px; color: #e87bac; opacity: .45; }
 
-    .insta-ico svg { width: 13px; height: 13px; fill: var(--white); }
-
-    /* ══ FOOTER ══ */
-    .footer { margin-top: 32px; text-align: center; }
-
+    /* ══════════════════════════════
+       FOOTER
+    ══════════════════════════════ */
+    .footer { text-align: center; }
     .ecg-wrap {
       display: flex; align-items: center; justify-content: center;
-      color: var(--teal); opacity: .38; margin-bottom: 10px;
+      color: var(--teal); opacity: .22; margin-bottom: 10px;
     }
+    .ecg-wrap svg { width: 110px; height: 26px; }
+    .footer-copy { font-size: 11px; color: rgba(255,255,255,.13); letter-spacing: .5px; }
 
-    .ecg-wrap svg { width: 100px; height: 24px; }
-    .footer-copy { font-size: 11px; color: #c5d0d5; letter-spacing: .5px; }
-
+    /* ──────── Responsive ──────── */
     @media (max-width: 360px) {
-      .rk-logo-img   { max-width: 240px; }
-      .enfacil-logo-img { max-width: 110px; height: 32px; }
-      .btn-label     { font-size: 14px; }
-      .page          { padding-left: 16px; padding-right: 16px; }
+      .rk-logo-img  { max-width: 170px; }
+      .hero-name    { font-size: 24px; }
+      .btn-label    { font-size: 14px; }
+      .stat-n       { font-size: 18px; }
+      .page         { padding-left: 16px; padding-right: 16px; }
     }
   </style>
 </head>
 
 <body>
+
+<!-- Ambient blobs -->
+<div class="blob blob-teal"></div>
+<div class="blob blob-pink"></div>
+<div class="grain"></div>
+
 <div class="page">
 
-  <!-- ══ LOGO Rosa Kethllyn ══ -->
-  <div class="rk-logo">
-    <img
-      src="logo-rosa-kethllyn.png"
-      alt="Rosa Kethllyn — Enfermagem Facilitada"
-      class="rk-logo-img"
-    />
+  <!-- ══ LOGO ══ -->
+  <div class="logo-wrap">
+    <div class="logo-pill">
+      <img
+        src="logo-rosa-kethllyn.png"
+        alt="Rosa Kethllyn — Enfermagem Facilitada"
+        class="rk-logo-img"
+      />
+    </div>
   </div>
 
-  <!-- ══ PERFIL ══ -->
-  <section class="profile">
-    <div class="avatar-ring">
+  <!-- ══ HERO ══ -->
+  <section class="hero">
+    <div class="avatar-shell">
+      <div class="avatar-ring-spin"></div>
+      <div class="avatar-bg"></div>
       <div class="avatar-inner">
         <img src="perfil.jpg" alt="Rosa Kethllyn" />
       </div>
     </div>
 
-    <p class="profile-handle">@enfer.rosa</p>
+    <h1 class="hero-name">Rosa Kethllyn</h1>
+    <p class="hero-handle">@enfer.rosa</p>
 
-    <p class="profile-bio">
-      Enfermeira com <strong>TDAH</strong> que se formou com honras e hoje
-      ajuda jovens enfermeiros a <strong>crescerem e se destacarem
-      na profissão,</strong> assim como eu fiz.&nbsp;⭐<br /><br />
+    <div class="badge-row">
+      <span class="badge badge-teal">👩‍⚕️ Enfermeira</span>
+      <span class="badge badge-pink">✨ TDAH &amp; Honras</span>
+      <span class="badge badge-white">📚 Criadora de conteúdo</span>
+    </div>
+
+    <p class="hero-bio">
+      Ajudo jovens enfermeiros a <strong>crescerem e se destacarem
+      na profissão</strong> — assim como eu fiz.&nbsp;⭐<br /><br />
       <strong>+500 alunos</strong> já trilharam este caminho.
     </p>
   </section>
 
-  <!-- ══ DIVIDER ══ -->
-  <div class="divider">
-    <div class="divider-line"></div>
-    <span class="divider-heart">♥</span>
-    <div class="divider-line"></div>
+  <!-- ══ STATS ══ -->
+  <div class="stats">
+    <div class="stat">
+      <span class="stat-n">+500</span>
+      <span class="stat-l">Alunos<br/>formados</span>
+    </div>
+    <div class="stat">
+      <span class="stat-n">100%</span>
+      <span class="stat-l">Online<br/>&amp; prático</span>
+    </div>
+    <div class="stat">
+      <span class="stat-n">∞</span>
+      <span class="stat-l">Crescimento<br/>na carreira</span>
+    </div>
   </div>
 
-  <!-- ══ BOTÕES ══ -->
+  <!-- ══ LINKS ══ -->
+  <p class="section-lbl">Links</p>
   <div class="btn-list">
 
     <!-- 1 · EnFácil → WhatsApp -->
@@ -378,20 +554,19 @@
        href="https://wa.me/5588996221425"
        target="_blank" rel="noopener noreferrer">
       <div class="btn-ico">
-        <!-- ícone WhatsApp -->
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
           <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
         </svg>
       </div>
       <div class="btn-body">
         <span class="btn-hint">Quero aprender com facilidade</span>
-        <img src="logo-enfacil.png" alt="EnFácil — Enfermagem Facilitada" class="enfacil-logo-img" />
-        <span class="btn-badge">💬 via WhatsApp</span>
+        <img src="logo-enfacil.png" alt="EnFácil" class="enfacil-logo-img" />
+        <span class="btn-sub">💬 via WhatsApp · Enfermagem Facilitada</span>
       </div>
-      <span class="btn-arrow">→</span>
+      <span class="btn-arr">→</span>
     </a>
 
-    <!-- 2 · Votar na PEC -->
+    <!-- 2 · PEC da Enfermagem -->
     <div class="btn-pec-wrap">
       <span class="urgent-tag">⚡ Urgente</span>
       <a class="btn btn-pec"
@@ -405,9 +580,9 @@
         <div class="btn-body">
           <span class="btn-hint">Sua voz importa — participe agora</span>
           <span class="btn-label">Votar na PEC da Enfermagem</span>
-          <span class="btn-badge">🏛️ Senado Federal</span>
+          <span class="btn-sub">🏛️ Senado Federal</span>
         </div>
-        <span class="btn-arrow">→</span>
+        <span class="btn-arr">→</span>
       </a>
     </div>
 
@@ -423,14 +598,16 @@
       <div class="btn-body">
         <span class="btn-hint">Conteúdo gratuito para você</span>
         <span class="btn-label">Canal no YouTube</span>
+        <span class="btn-sub">▶ @enfer.rosa03</span>
       </div>
-      <span class="btn-arrow">→</span>
+      <span class="btn-arr">→</span>
     </a>
 
   </div>
 
   <!-- ══ INSTAGRAM ══ -->
-  <div class="social-row">
+  <div class="social-section">
+    <p class="section-lbl">Redes sociais</p>
     <a class="insta-btn"
        href="https://www.instagram.com/enfer.rosa/"
        target="_blank" rel="noopener noreferrer">
@@ -439,7 +616,11 @@
           <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/>
         </svg>
       </div>
-      @enfer.rosa
+      <div class="insta-body">
+        <span class="insta-label">@enfer.rosa</span>
+        <span class="insta-sub">Siga no Instagram</span>
+      </div>
+      <span class="insta-arr">→</span>
     </a>
   </div>
 
@@ -448,7 +629,7 @@
     <div class="ecg-wrap">
       <svg viewBox="0 0 100 24" fill="none" xmlns="http://www.w3.org/2000/svg">
         <polyline
-          points="0,12 16,12 20,4 24,20 28,4 32,20 36,12 50,12 56,6 62,18 66,12 100,12"
+          points="0,12 14,12 18,4 22,20 26,4 30,20 34,12 50,12 55,6 60,18 65,12 100,12"
           stroke="currentColor" stroke-width="2"
           fill="none" stroke-linecap="round" stroke-linejoin="round"
         />

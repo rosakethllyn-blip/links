@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Templates Instagram | @enfer.rosa</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─── Variáveis de marca ─────────────────────────────── */
+    :root {
+      --teal:        #2BB5C8;
+      --teal-dark:   #1A8FA0;
+      --teal-light:  #A8D8E0;
+      --teal-pale:   #E0F4F7;
+      --pink:        #E8919A;
+      --pink-dark:   #D4707A;
+      --pink-light:  #F0C5C8;
+      --pink-pale:   #FBF0F1;
+      --navy:        #1D2E4A;
+      --green-bdr:   #4CAF50;
+      --orange-bdr:  #D4870A;
+      --red-bdr:     #8B2020;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #e2e8ed;
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+    }
+
+    /* ─── Barra superior de controles ───────────────────── */
+    .topbar {
+      background: #fff;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      box-shadow: 0 2px 12px rgba(0,0,0,.10);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .topbar-title { font-size: 15px; font-weight: 700; color: var(--navy); white-space: nowrap; }
+    .topbar-title span { color: var(--teal); }
+
+    .tabs { display: flex; gap: 8px; }
+    .tab {
+      padding: 7px 18px;
+      border: 2px solid var(--teal);
+      background: #fff;
+      color: var(--teal);
+      border-radius: 50px;
+      cursor: pointer;
+      font-family: 'Poppins', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      transition: .18s;
+    }
+    .tab:hover, .tab.active { background: var(--teal); color: #fff; }
+
+    .export-btn {
+      margin-left: auto;
+      padding: 7px 20px;
+      background: var(--pink);
+      border: 2px solid var(--pink);
+      color: #fff;
+      border-radius: 50px;
+      cursor: pointer;
+      font-family: 'Poppins', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      transition: .18s;
+    }
+    .export-btn:hover { background: var(--pink-dark); border-color: var(--pink-dark); }
+
+    /* ─── Layout principal ──────────────────────────────── */
+    .main {
+      display: flex;
+      gap: 28px;
+      padding: 28px;
+      align-items: flex-start;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* ─── Painel lateral de instruções ─────────────────── */
+    .side-panel {
+      width: 260px;
+      flex-shrink: 0;
+    }
+    .side-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 4px 16px rgba(0,0,0,.08);
+      margin-bottom: 16px;
+    }
+    .side-card h3 {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .side-card p, .side-card li {
+      font-size: 12px;
+      color: #555;
+      line-height: 1.6;
+    }
+    .side-card ol, .side-card ul { padding-left: 16px; }
+    .side-card li { margin-bottom: 4px; }
+    .color-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--navy);
+      font-weight: 600;
+      margin-bottom: 6px;
+      width: 100%;
+    }
+    .chip-dot {
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      border: 1px solid rgba(0,0,0,.08);
+    }
+
+    /* ─── Template sections ─────────────────────────────── */
+    .tpl-section { display: none; }
+    .tpl-section.active { display: block; }
+
+    /* ════════════════════════════════════════════════════
+       POST BASE  (540 × 675 = metade do Instagram 1080×1350)
+    ════════════════════════════════════════════════════ */
+    .post {
+      width: 540px;
+      height: 675px;
+      position: relative;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 8px 40px rgba(0,0,0,.20);
+      flex-shrink: 0;
+    }
+
+    /* Barra rosa no topo */
+    .top-bar {
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 7px;
+      background: var(--pink-light);
+      z-index: 20;
+    }
+
+    /* Cabeçalho com logo */
+    .post-header {
+      position: absolute; top: 7px; left: 0; right: 0;
+      padding: 13px 20px 6px;
+      text-align: center;
+      z-index: 10;
+    }
+    .logo-script {
+      font-family: 'Dancing Script', cursive;
+      font-size: 24px; font-weight: 700;
+      color: var(--pink);
+      line-height: 1; display: block;
+    }
+    .logo-tagline {
+      font-family: 'Poppins', sans-serif;
+      font-size: 6.5px; font-weight: 400;
+      color: var(--navy);
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      display: block; margin-top: 1px;
+    }
+
+    /* Rodapé */
+    .post-footer {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 0 22px 13px;
+      z-index: 10;
+    }
+    .footer-line {
+      width: 100%; height: 1px;
+      background: linear-gradient(to right, transparent, #ccc 20%, var(--teal) 50%, #ccc 80%, transparent);
+      margin-bottom: 8px;
+    }
+    .footer-row {
+      display: flex; align-items: center;
+      justify-content: space-between;
+    }
+    .footer-handle {
+      font-size: 11px; font-weight: 500; color: var(--navy);
+    }
+    .footer-handle b { font-weight: 800; }
+    .footer-ekg { flex: 1; margin: 0 12px; display: flex; align-items: center; justify-content: center; }
+    .footer-icons { display: flex; gap: 7px; align-items: center; }
+    .footer-icons svg { width: 15px; height: 15px; fill: var(--navy); }
+
+    /* Marca d'água anatômica (layer atrás do conteúdo) */
+    .wm-layer {
+      position: absolute; inset: 0;
+      z-index: 2; pointer-events: none;
+    }
+
+    /* ════════════════════════════════════════════════════
+       TEMPLATE 1 — EDUCATIVO (infográfico de parâmetros)
+    ════════════════════════════════════════════════════ */
+    .t1-body {
+      position: absolute;
+      top: 72px; bottom: 52px; left: 0; right: 0;
+      z-index: 5;
+      display: flex; flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0 30px;
+      gap: 0;
+    }
+
+    /* Título principal */
+    .t1-title-wrap { text-align: center; margin-bottom: 14px; }
+
+    .badge-pill {
+      display: inline-block;
+      background: var(--pink); color: #fff;
+      font-size: 9px; font-weight: 700;
+      letter-spacing: 2px; text-transform: uppercase;
+      padding: 5px 18px; border-radius: 50px;
+      margin-bottom: -10px;
+      position: relative; z-index: 2;
+    }
+    .main-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 74px; font-weight: 900;
+      line-height: .88; color: var(--teal);
+      text-transform: uppercase;
+      position: relative; z-index: 1;
+    }
+
+    /* Cards de parâmetros */
+    .cards { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+
+    .card {
+      display: flex; align-items: flex-start;
+      gap: 12px; padding: 11px 20px;
+      border-radius: 50px; border: 2.5px solid;
+      background: #fff;
+    }
+    .card.green  { border-color: var(--green-bdr); }
+    .card.orange { border-color: var(--orange-bdr); }
+    .card.red    { border-color: var(--red-bdr); border-radius: 16px; }
+
+    .card-ico { font-size: 20px; flex-shrink: 0; padding-top: 1px; }
+    .card-txt { font-size: 13.5px; color: var(--navy); line-height: 1.35; }
+    .card-txt b { font-weight: 800; }
+    .card-sub {
+      display: inline-block;
+      background: var(--red-bdr); color: #fff;
+      font-size: 8px; font-weight: 600;
+      padding: 2px 10px; border-radius: 50px;
+      margin-top: 4px; letter-spacing: .4px;
+    }
+
+    .save-cta {
+      display: flex; align-items: center; gap: 8px;
+      margin-top: 14px;
+      font-size: 12px; font-weight: 500; color: var(--navy);
+    }
+
+    /* ════════════════════════════════════════════════════
+       TEMPLATE 2 — PESSOAL / CARROSSEL
+    ════════════════════════════════════════════════════ */
+    /* texto grande de fundo */
+    .t2-bg {
+      position: absolute;
+      top: 62px; left: -4px;
+      z-index: 3;
+      font-family: 'Playfair Display', serif;
+      font-weight: 900; text-transform: uppercase;
+      line-height: .86;
+      user-select: none; pointer-events: none;
+    }
+
+    .t2-title {
+      position: absolute;
+      top: 72px; left: 22px; right: 22px;
+      z-index: 8;
+    }
+    .t2-pre {
+      font-size: 20px; font-weight: 400; color: var(--pink); line-height: 1.3;
+    }
+    .t2-pre b { font-weight: 700; color: var(--navy); }
+    .t2-main {
+      font-family: 'Playfair Display', serif;
+      font-size: 62px; font-weight: 900;
+      color: var(--teal); text-transform: uppercase; line-height: .87;
+    }
+
+    .arrow-btn {
+      position: absolute; top: 50%; right: 22px;
+      transform: translateY(-50%);
+      z-index: 9;
+      width: 44px; height: 44px;
+      background: var(--teal); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* placeholder de foto */
+    .photo-box {
+      position: absolute; bottom: 52px;
+      z-index: 6;
+      border: 2px dashed var(--teal-light);
+      border-radius: 14px;
+      background: linear-gradient(135deg, #ddf0f4 0%, #e8f8fc 100%);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 8px;
+    }
+    .photo-box-lbl {
+      font-size: 11px; color: var(--teal); font-weight: 500;
+      text-align: center; padding: 0 10px; line-height: 1.5;
+    }
+    .photo-box-lbl span { font-size: 10px; opacity: .65; display: block; }
+
+    /* ════════════════════════════════════════════════════
+       TEMPLATE 3 — BEM-VINDOS
+    ════════════════════════════════════════════════════ */
+    .t3-bg-txt {
+      position: absolute;
+      top: 62px; left: -8px;
+      z-index: 3;
+      font-family: 'Playfair Display', serif;
+      font-size: 138px; font-weight: 900;
+      color: var(--pink-light); line-height: .82;
+      text-transform: uppercase;
+      user-select: none; pointer-events: none;
+    }
+
+    .t3-circles {
+      position: absolute;
+      bottom: 50px; right: -15px;
+      z-index: 2; opacity: .22;
+    }
+
+    .t3-header-block {
+      position: absolute;
+      top: 80px; left: 25px;
+      z-index: 8;
+      display: flex; align-items: flex-start; gap: 10px;
+    }
+    .t3-vline {
+      width: 3px; height: 72px;
+      background: var(--navy);
+      flex-shrink: 0; margin-top: 4px;
+    }
+    .t3-subtitle {
+      font-size: 15px; font-weight: 400;
+      color: var(--navy); line-height: 1.4;
+    }
+    .t3-subtitle b { color: var(--teal); font-weight: 700; font-size: 18px; }
+
+    /* ─── Print / Export ────────────────────────────────── */
+    @media print {
+      body { background: none; }
+      .topbar, .side-panel { display: none !important; }
+      .main { padding: 0; justify-content: flex-start; }
+      .tpl-section { display: block !important; }
+      .post { box-shadow: none; break-inside: avoid; page-break-after: always; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ──────────── BARRA DE CONTROLES ──────────── -->
+<div class="topbar">
+  <div class="topbar-title">Templates <span>@enfer.rosa</span></div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="showTab('educativo',this)">📚 Educativo</button>
+    <button class="tab" onclick="showTab('pessoal',this)">💬 Pessoal</button>
+    <button class="tab" onclick="showTab('bemvindo',this)">👋 Bem-vindos</button>
+  </div>
+
+  <button class="export-btn" onclick="window.print()">🖨️ Exportar / Imprimir</button>
+</div>
+
+
+<!-- ──────────── ÁREA PRINCIPAL ──────────── -->
+<div class="main">
+
+  <!-- ══════════════════════════════════════
+       TEMPLATE 1 — EDUCATIVO
+  ══════════════════════════════════════ -->
+  <div class="tpl-section active" id="tpl-educativo">
+    <div class="post" id="post-educativo">
+
+      <div class="top-bar"></div>
+
+      <!-- Marcas d'água anatômicas -->
+      <div class="wm-layer">
+        <svg viewBox="0 0 540 675" xmlns="http://www.w3.org/2000/svg"
+             width="540" height="675" style="position:absolute;top:0;left:0;">
+
+          <!-- Rim — topo direito -->
+          <g transform="translate(398,22) scale(1.15)" opacity=".13"
+             fill="none" stroke="#2BB5C8" stroke-width="1.6">
+            <path d="M38,4 C58,4 76,17 76,40 C76,63 59,78 38,78
+                     C26,78 16,70 16,57 C16,48 24,43 24,38
+                     C24,33 16,27 16,19 C16,10 26,4 38,4Z"/>
+            <path d="M38,14 C53,14 64,24 64,40 C64,56 53,66 38,68"/>
+            <ellipse cx="30" cy="50" rx="4" ry="6" opacity=".5"/>
+          </g>
+
+          <!-- Pulmões — direita centro -->
+          <g transform="translate(448,185) scale(0.95)" opacity=".10"
+             fill="none" stroke="#2BB5C8" stroke-width="1.6">
+            <path d="M22,8 C12,8 6,16 6,33 C6,54 14,68 28,73
+                     L30,75 L30,56 C30,46 36,38 36,28 L36,12
+                     C36,9 30,8 22,8Z"/>
+            <path d="M58,8 C68,8 74,16 74,33 C74,54 66,68 52,73
+                     L50,75 L50,56 C50,46 44,38 44,28 L44,12
+                     C44,9 50,8 58,8Z"/>
+            <path d="M36,11 L44,11"/>
+            <line x1="40" y1="11" x2="40" y2="35" stroke-dasharray="3,3"/>
+          </g>
+
+          <!-- Crânio — inferior direito -->
+          <g transform="translate(430,475) scale(1.05)" opacity=".10"
+             fill="none" stroke="#2BB5C8" stroke-width="1.6">
+            <path d="M40,4 C18,4 4,19 4,38
+                     C4,54 12,65 26,70 L26,80 L54,80 L54,70
+                     C68,65 76,54 76,38 C76,19 62,4 40,4Z"/>
+            <rect x="26" y="80" width="28" height="10" rx="2"/>
+            <line x1="40" y1="80" x2="40" y2="90"/>
+            <ellipse cx="26" cy="46" rx="8" ry="9"/>
+            <ellipse cx="54" cy="46" rx="8" ry="9"/>
+            <path d="M30,70 C32,65 48,65 50,70"/>
+          </g>
+
+          <!-- Coração — esquerda superior -->
+          <g transform="translate(10,68) scale(0.85)" opacity=".10"
+             fill="none" stroke="#2BB5C8" stroke-width="1.6">
+            <path d="M42,26 C42,12 27,3 16,13
+                     C6,22 6,40 20,50 L42,68 L64,50
+                     C78,40 78,22 68,13 C57,3 42,12 42,26Z"/>
+            <path d="M42,42 C42,42 30,34 28,28" opacity=".5"/>
+          </g>
+
+          <!-- Folhas/ramo — esquerda centro -->
+          <g transform="translate(-4,240) scale(0.9)" opacity=".10"
+             fill="none" stroke="#2BB5C8" stroke-width="1.6">
+            <path d="M12,85 C12,60 24,18 55,8 C55,8 54,42 32,62
+                     C26,68 16,76 12,85Z"/>
+            <path d="M12,85 C18,62 38,22 75,18
+                     C75,18 58,48 32,62 C24,67 15,76 12,85Z"/>
+            <line x1="12" y1="85" x2="44" y2="34" stroke-dasharray="4,3"/>
+          </g>
+
+          <!-- Stethoscope hint — inferior esquerdo -->
+          <g transform="translate(16,520) scale(0.8)" opacity=".09"
+             fill="none" stroke="#2BB5C8" stroke-width="1.8">
+            <circle cx="30" cy="60" r="18"/>
+            <path d="M18,42 C18,25 12,10 12,10 M42,42 C42,25 48,10 48,10"/>
+            <line x1="12" y1="10" x2="48" y2="10"/>
+            <circle cx="30" cy="10" r="4" fill="#2BB5C8" opacity=".4"/>
+          </g>
+
+          <!-- Pontos decorativos -->
+          <circle cx="522" cy="145" r="3.5" fill="#2BB5C8" opacity=".07"/>
+          <circle cx="513" cy="163" r="2.5" fill="#2BB5C8" opacity=".07"/>
+          <circle cx="528" cy="160" r="2"   fill="#2BB5C8" opacity=".07"/>
+          <circle cx="505" cy="155" r="1.5" fill="#2BB5C8" opacity=".07"/>
+        </svg>
+      </div>
+
+      <!-- Cabeçalho -->
+      <div class="post-header">
+        <span class="logo-script">Rosa Kethllyn</span>
+        <span class="logo-tagline">Enfermagem Facilitada</span>
+      </div>
+
+      <!-- Conteúdo editável -->
+      <div class="t1-body">
+
+        <!-- Título -->
+        <div class="t1-title-wrap">
+          <div class="badge-pill" contenteditable="true">Novos Parâmetros</div>
+          <div class="main-title" contenteditable="true">Pressão<br>Arterial</div>
+        </div>
+
+        <!-- Cards -->
+        <div class="cards">
+
+          <div class="card green">
+            <span class="card-ico">✅</span>
+            <div>
+              <div class="card-txt" contenteditable="true">
+                &lt; 120×80 mmHg → <b>Normal</b>
+              </div>
+            </div>
+          </div>
+
+          <div class="card orange">
+            <span class="card-ico">⚠️</span>
+            <div>
+              <div class="card-txt" contenteditable="true">
+                120×80 mmHg → <b>Pré-hipertensão</b>
+              </div>
+            </div>
+          </div>
+
+          <div class="card red">
+            <span class="card-ico">🔔</span>
+            <div>
+              <div class="card-txt" contenteditable="true">
+                ≥ 130×80 mmHg → <b>Hipertensão</b>
+              </div>
+              <span class="card-sub" contenteditable="true">confirmar em medidas repetidas</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- CTA -->
+        <div class="save-cta">
+          🔖 <span contenteditable="true"><b>salve</b> para consultar</span>
+        </div>
+
+      </div>
+
+      <!-- Rodapé -->
+      <div class="post-footer">
+        <div class="footer-line"></div>
+        <div class="footer-row">
+          <span class="footer-handle">@enfer<b>.rosa</b></span>
+          <div class="footer-ekg">
+            <svg viewBox="0 0 130 22" width="130" height="22" xmlns="http://www.w3.org/2000/svg">
+              <polyline
+                points="0,11 18,11 22,11 27,4 32,18 37,4 42,11 52,11 58,11 63,11
+                        68,11 78,11 83,6 88,16 93,6 98,11 120,11 130,11"
+                fill="none" stroke="#2BB5C8" stroke-width="1.6"
+                stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="footer-icons">
+            <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M17 3H7c-1.1 0-1.99.9-1.99 2L5 21l7-3 7 3V5c0-1.1-.9-2-2-2z"/></svg>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /post educativo -->
+  </div>
+
+
+  <!-- ══════════════════════════════════════
+       TEMPLATE 2 — PESSOAL / CARROSSEL
+  ══════════════════════════════════════ -->
+  <div class="tpl-section" id="tpl-pessoal">
+    <div class="post" id="post-pessoal">
+
+      <div class="top-bar"></div>
+
+      <!-- Marca d'água leve -->
+      <div class="wm-layer">
+        <svg viewBox="0 0 540 675" xmlns="http://www.w3.org/2000/svg"
+             width="540" height="675" style="position:absolute;top:0;left:0;">
+          <g transform="translate(395,25) scale(1.1)" opacity=".09"
+             fill="none" stroke="#2BB5C8" stroke-width="1.6">
+            <path d="M38,4 C58,4 76,17 76,40 C76,63 59,78 38,78
+                     C26,78 16,70 16,57 C16,48 24,43 24,38
+                     C24,33 16,27 16,19 C16,10 26,4 38,4Z"/>
+          </g>
+          <g transform="translate(440,190) scale(0.9)" opacity=".08"
+             fill="none" stroke="#2BB5C8" stroke-width="1.6">
+            <path d="M22,8 C12,8 6,16 6,33 C6,54 14,68 28,73 L30,75
+                     L30,56 C30,46 36,38 36,28 L36,12 C36,9 30,8 22,8Z"/>
+            <path d="M58,8 C68,8 74,16 74,33 C74,54 66,68 52,73 L50,75
+                     L50,56 C50,46 44,38 44,28 L44,12 C44,9 50,8 58,8Z"/>
+            <path d="M36,11 L44,11"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Cabeçalho -->
+      <div class="post-header">
+        <span class="logo-script">Rosa Kethllyn</span>
+        <span class="logo-tagline">Enfermagem Facilitada</span>
+      </div>
+
+      <!-- Texto grande de fundo -->
+      <div class="t2-bg">
+        <span style="font-size:82px;color:var(--pink-light);">O que</span><br>
+        <span style="font-size:100px;color:var(--teal-pale);">não te<br>contaram</span>
+      </div>
+
+      <!-- Título em primeiro plano -->
+      <div class="t2-title">
+        <div class="t2-pre">O que <b>não te contaram</b></div>
+        <div class="t2-main" contenteditable="true">Sobre<br>Mim?</div>
+      </div>
+
+      <!-- Botão seta -->
+      <div class="arrow-btn">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="white">
+          <path d="M8 5v14l11-7z"/>
+        </svg>
+      </div>
+
+      <!-- Placeholder de foto -->
+      <div class="photo-box" style="left:50%;transform:translateX(-50%);width:300px;height:390px;">
+        <svg width="44" height="44" viewBox="0 0 24 24" fill="#2BB5C8" opacity=".4">
+          <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+        </svg>
+        <div class="photo-box-lbl">
+          Adicione sua foto aqui
+          <span>Troque por &lt;img src="…"&gt;</span>
+        </div>
+      </div>
+
+      <!-- Rodapé -->
+      <div class="post-footer">
+        <div class="footer-line"></div>
+        <div class="footer-row">
+          <span class="footer-handle">@enfer<b>.rosa</b></span>
+          <div class="footer-ekg">
+            <svg viewBox="0 0 130 22" width="130" height="22" xmlns="http://www.w3.org/2000/svg">
+              <polyline points="0,11 18,11 22,11 27,4 32,18 37,4 42,11 52,11 58,11 63,11 68,11 78,11 83,6 88,16 93,6 98,11 120,11 130,11"
+                fill="none" stroke="#2BB5C8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="footer-icons">
+            <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M17 3H7c-1.1 0-1.99.9-1.99 2L5 21l7-3 7 3V5c0-1.1-.9-2-2-2z"/></svg>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /post pessoal -->
+  </div>
+
+
+  <!-- ══════════════════════════════════════
+       TEMPLATE 3 — BEM-VINDOS
+  ══════════════════════════════════════ -->
+  <div class="tpl-section" id="tpl-bemvindo">
+    <div class="post" id="post-bemvindo">
+
+      <div class="top-bar"></div>
+
+      <!-- Padrão de círculos geométricos (inferior direito) -->
+      <div class="t3-circles">
+        <svg width="220" height="340" viewBox="0 0 220 340" xmlns="http://www.w3.org/2000/svg">
+          <g fill="#2BB5C8">
+            <!-- grade 4×7 de círculos sólidos -->
+            <circle cx="30"  cy="30"  r="18"/><circle cx="80"  cy="30"  r="18"/>
+            <circle cx="130" cy="30"  r="18"/><circle cx="180" cy="30"  r="18"/>
+            <circle cx="30"  cy="80"  r="18"/><circle cx="80"  cy="80"  r="18"/>
+            <circle cx="130" cy="80"  r="18"/><circle cx="180" cy="80"  r="18"/>
+            <circle cx="30"  cy="130" r="18"/><circle cx="80"  cy="130" r="18"/>
+            <circle cx="130" cy="130" r="18"/><circle cx="180" cy="130" r="18"/>
+            <circle cx="30"  cy="180" r="18"/><circle cx="80"  cy="180" r="18"/>
+            <circle cx="130" cy="180" r="18"/><circle cx="180" cy="180" r="18"/>
+            <circle cx="30"  cy="230" r="18"/><circle cx="80"  cy="230" r="18"/>
+            <circle cx="130" cy="230" r="18"/><circle cx="180" cy="230" r="18"/>
+            <circle cx="30"  cy="280" r="18"/><circle cx="80"  cy="280" r="18"/>
+            <circle cx="130" cy="280" r="18"/><circle cx="180" cy="280" r="18"/>
+            <circle cx="30"  cy="330" r="18"/><circle cx="80"  cy="330" r="18"/>
+            <circle cx="130" cy="330" r="18"/><circle cx="180" cy="330" r="18"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Cabeçalho -->
+      <div class="post-header">
+        <span class="logo-script">Rosa Kethllyn</span>
+        <span class="logo-tagline">Enfermagem Facilitada</span>
+      </div>
+
+      <!-- Texto gigante de fundo (rosa claro) -->
+      <div class="t3-bg-txt">BEM<br>VIN-<br>DOS</div>
+
+      <!-- Linha vertical + subtítulo -->
+      <div class="t3-header-block">
+        <div class="t3-vline"></div>
+        <div class="t3-subtitle" contenteditable="true">
+          <b>Descubra</b><br>
+          o mundo da<br>enfermagem.
+        </div>
+      </div>
+
+      <!-- Placeholder de foto (esquerda) -->
+      <div class="photo-box" style="left:22px;width:270px;height:420px;">
+        <svg width="44" height="44" viewBox="0 0 24 24" fill="#2BB5C8" opacity=".4">
+          <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+        </svg>
+        <div class="photo-box-lbl">
+          Adicione sua foto aqui
+          <span>Troque por &lt;img src="…"&gt;</span>
+        </div>
+      </div>
+
+      <!-- Rodapé -->
+      <div class="post-footer">
+        <div class="footer-line"></div>
+        <div class="footer-row">
+          <span class="footer-handle">@enfer<b>.rosa</b></span>
+          <div class="footer-ekg">
+            <svg viewBox="0 0 130 22" width="130" height="22" xmlns="http://www.w3.org/2000/svg">
+              <polyline points="0,11 18,11 22,11 27,4 32,18 37,4 42,11 52,11 58,11 63,11 68,11 78,11 83,6 88,16 93,6 98,11 120,11 130,11"
+                fill="none" stroke="#2BB5C8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="footer-icons">
+            <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M17 3H7c-1.1 0-1.99.9-1.99 2L5 21l7-3 7 3V5c0-1.1-.9-2-2-2z"/></svg>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /post bemvindo -->
+  </div>
+
+
+  <!-- ──────────── PAINEL LATERAL ──────────── -->
+  <div class="side-panel">
+
+    <div class="side-card">
+      <h3>📸 Como exportar</h3>
+      <ol>
+        <li>Abra no <b>Chrome</b></li>
+        <li>Pressione <b>F12</b> → aba <em>Elements</em></li>
+        <li>Clique com botão direito no <code>.post</code></li>
+        <li>Escolha <b>"Capture node screenshot"</b></li>
+        <li>Salva em <b>1080×1350 px</b> via zoom do DevTools</li>
+      </ol>
+      <p style="margin-top:8px;color:var(--teal);font-weight:600;">
+        Ou use o botão 🖨️ Exportar para PDF/imagem.
+      </p>
+    </div>
+
+    <div class="side-card">
+      <h3>✏️ Editar texto</h3>
+      <p>Clique diretamente no post para editar qualquer texto em tempo real.</p>
+    </div>
+
+    <div class="side-card">
+      <h3>🎨 Paleta da marca</h3>
+      <div class="color-chip"><div class="chip-dot" style="background:#2BB5C8"></div>#2BB5C8 — Teal principal</div>
+      <div class="color-chip"><div class="chip-dot" style="background:#E8919A"></div>#E8919A — Rosa/salmon</div>
+      <div class="color-chip"><div class="chip-dot" style="background:#F0C5C8"></div>#F0C5C8 — Rosa claro</div>
+      <div class="color-chip"><div class="chip-dot" style="background:#1D2E4A"></div>#1D2E4A — Navy texto</div>
+      <div class="color-chip"><div class="chip-dot" style="background:#A8D8E0"></div>#A8D8E0 — Teal claro</div>
+      <div class="color-chip"><div class="chip-dot" style="background:#4CAF50"></div>#4CAF50 — Verde normal</div>
+      <div class="color-chip"><div class="chip-dot" style="background:#D4870A"></div>#D4870A — Laranja atenção</div>
+      <div class="color-chip"><div class="chip-dot" style="background:#8B2020"></div>#8B2020 — Vermelho perigo</div>
+    </div>
+
+    <div class="side-card">
+      <h3>🔤 Fontes usadas</h3>
+      <ul>
+        <li><b>Dancing Script</b> — logo cursiva</li>
+        <li><b>Playfair Display</b> — títulos grandes</li>
+        <li><b>Poppins</b> — textos e corpo</li>
+      </ul>
+    </div>
+
+    <div class="side-card">
+      <h3>🖼️ Adicionar foto</h3>
+      <p>No HTML, substitua o bloco <code>.photo-box</code> por:</p>
+      <pre style="background:#f5f5f5;padding:8px;border-radius:6px;font-size:10px;margin-top:6px;white-space:pre-wrap;">&lt;img src="sua-foto.jpg"
+  style="width:100%;height:100%;
+  object-fit:cover;
+  border-radius:14px;"&gt;</pre>
+    </div>
+
+  </div><!-- /side-panel -->
+
+</div><!-- /main -->
+
+
+<script>
+  function showTab(name, btn) {
+    document.querySelectorAll('.tpl-section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+    document.getElementById('tpl-' + name).classList.add('active');
+    btn.classList.add('active');
+  }
+</script>
+
+</body>
+</html>
